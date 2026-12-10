@@ -1,0 +1,151 @@
+{
+  "experiment_id": "xmark_orion_crc_to_tcga_crc_dss",
+  "title": "ORION-CRC (paired H&E + 16-marker mIF) to TCGA-CRC disease-specific survival, site-grouped 2 x 5 CV",
+  "task": {
+    "task_type": "survival",
+    "endpoint": "DSS",
+    "source_cohort": "orion_crc",
+    "target_cohort": "tcga_crc",
+    "encoder": "conch_v15"
+  },
+  "cv": {
+    "repetitions": 2,
+    "folds": 5
+  },
+  "discovery": {
+    "rounds": 5,
+    "candidates_per_round": 10,
+    "region_source": "focused4_classifier_224px_centered",
+    "max_panel_size": null
+  },
+  "source": {
+    "feature_dir": "../../data/orion_crc/features_conch_v15",
+    "feature_manifest": "../../data/orion_crc/FEATURE_MANIFEST.json",
+    "cell_table_dir": "../../data/orion_crc/cell_tables",
+    "alignment_dir": "../../data/orion_crc/alignment",
+    "case_slide_mapping": "../../data/orion_crc/case_slide_mapping.csv",
+    "expected_slides": 41,
+    "expected_patches": 183591,
+    "feature_dim": 768
+  },
+  "target": {
+    "feature_dir": "../../data/tcga_crc/features_conch_v15",
+    "classifier_feature_dir": "../../data/tcga_crc/features_hoptimus1_224",
+    "case_slide_mapping": "../../data/tcga_crc/case_slide_mapping.csv",
+    "expected_slides": 523
+  },
+  "regions": {
+    "classifier_checkpoint": "../../data/region_classifier/model.pt",
+    "band_distance_px": 1536.0,
+    "core_margin_distance_px": 2048.0
+  },
+  "evaluation": {
+    "clinical": "../../data/tcga_crc/clinical_dss.csv",
+    "splits": "../../data/tcga_crc/splits.json",
+    "time_column": "DSS_months",
+    "event_column": "DSS_event",
+    "cox_penalizer": 0.1
+  },
+  "ridge": {
+    "folds": 5,
+    "alpha": 1.0,
+    "block_size": 8192
+  },
+  "bank": {
+    "min_non_missing_rate": 0.8,
+    "min_value_std": 1e-08,
+    "min_single_c_index": 0.52
+  },
+  "agent": {
+    "backend": "codex",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "disease": "colorectal adenocarcinoma",
+    "source_modality": "ORION-CRC same-section 18-plex immunofluorescence cell phenotypes and marker-resolved spatial measurements with aligned H&E CONCH v1.5 features",
+    "target_modality": "TCGA-CRC H&E CONCH v1.5 features",
+    "skill_path": "../../skills/biomarker-round-propose/SKILL.md",
+    "command": [
+      "../../scripts/codex_round.sh",
+      "exec",
+      "--model",
+      "gpt-6.1-sol",
+      "-c",
+      "model_reasoning_effort=\"medium\"",
+      "-c",
+      "approval_policy=\"never\"",
+      "--sandbox",
+      "workspace-write",
+      "--ephemeral",
+      "--skip-git-repo-check",
+      "-C",
+      "{workspace}",
+      "{prompt}"
+    ],
+    "max_attempts": 8,
+    "timeout_seconds": 5400,
+    "usage_limit_retry_delay_seconds": 120,
+    "primitive_tool_parameters": {
+      "markers": [
+        "CD31",
+        "CD45",
+        "CD68",
+        "CD4",
+        "FOXP3",
+        "CD8",
+        "CD45RO",
+        "CD20",
+        "PDL1",
+        "CD3",
+        "CD163",
+        "ECAD",
+        "PD1",
+        "Ki67",
+        "PANCK",
+        "SMA"
+      ],
+      "phenotypes": [
+        "Tumor",
+        "CD8_T",
+        "CD4_T",
+        "Other_T",
+        "Treg",
+        "B_cell",
+        "Macrophage",
+        "M2_macrophage",
+        "Endothelial",
+        "Fibroblast",
+        "Other"
+      ],
+      "phenotype_groups": {
+        "immune": [
+          "B_cell",
+          "CD8_T",
+          "CD4_T",
+          "Other_T",
+          "Treg",
+          "Macrophage",
+          "M2_macrophage"
+        ],
+        "t_cell": [
+          "CD8_T",
+          "CD4_T",
+          "Other_T",
+          "Treg"
+        ],
+        "myeloid": [
+          "Macrophage",
+          "M2_macrophage"
+        ],
+        "stromal": [
+          "Fibroblast",
+          "Endothelial"
+        ]
+      }
+    }
+  },
+  "execution": {
+    "fold_workers": 5,
+    "panel_workers": 5,
+    "source_target_workers": 8
+  }
+}

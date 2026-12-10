@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xmark"
+version = "1.0.0"
+description = "XMARK: agent-designed spatial-proteomics biomarkers distilled into H&E readouts, evaluated on survival."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10,<3.11"
+authors = [
+  { name = "Yanyan Huang" },
+  { name = "Tao Ma" },
+  { name = "Weiqin Zhao" },
+  { name = "Peixiang Huang" },
+  { name = "Xinfeng Zhang" },
+  { name = "Zhengyu Zhang" },
+  { name = "Zhen Han" },
+  { name = "Anfang He" },
+  { name = "Yu Fu" },
+  { name = "Jianning Chen" },
+  { name = "Joshua Jing Xi Li" },
+  { name = "Zhenqin Wu" },
+  { name = "Alice Sze Tsai Wong" },
+  { name = "Yanfeng Hu" },
+  { name = "Le Lu" },
+  { name = "Lei Xing" },
+  { name = "Li Liang" },
+  { name = "Jakob Nikolas Kather" },
+  { name = "Shujun Wang", email = "shu-jun.wang@polyu.edu.hk" },
+  { name = "Lequan Yu", email = "lqyu@hku.hk" },
+]
+dependencies = [
+  "numpy>=1.24,<2.1",
+  "pandas>=2.1",
+  "scipy>=1.10",
+  "scikit-learn>=1.6.1,<1.8",
+  "scikit-survival==0.25.0",
+  "lifelines==0.30.0",
+  "threadpoolctl>=3.1",
+  "h5py>=3.8",
+  "torch>=2.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://xmark-lab.pages.dev/"
+Repository = "https://github.com/HKU-MedAI/XMARK"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = ["-ra", "--strict-config", "--strict-markers"]
+pythonpath = ["src"]
+testpaths = ["tests"]
