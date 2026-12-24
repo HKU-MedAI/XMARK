@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+/experiments/*/output/
+/.agent_slots/
+/logs/
+/data/orion_crc
+/data/tcga_crc/features_*
+/data/region_classifier/*.pt
